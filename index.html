@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>05social | Réseau Social Moderne</title>
+    <meta name="description"
+        content="05social - Connectez-vous, partagez et interagissez avec votre communauté sur une plateforme moderne et rapide.">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- CSS CDNs -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="stylesheet" href="styles/animations.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: {
+                            200: '#c71f37',
+                            500: '#a71e34',
+                            900: '#641220',
+                        },
+                        dark: '#212529',
+                        light: '#f8f9fa',
+                        grayish: '#dee2e6'
+                    },
+                    fontFamily: {
+                        sans: ['Outfit', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+</head>
+
+<body class="font-sans overflow-x-hidden">
+
+    <!-- App Shell -->
+    <div id="app-root" class="min-h-screen flex flex-col pt-16">
+        <!-- Navbar will be injected here -->
+        <div id="navbar-container"></div>
+
+        <!-- Main Content -->
+        <main id="main-content" class="flex-grow container mx-auto px-4 py-8">
+            <!-- Dynamic Content -->
+            <div id="router-view" class="fade-in">
+                <!-- Loading Skeleton for initial state -->
+                <div class="space-y-4 animate-pulse">
+                    <div class="h-48 bg-gray-200 rounded-xl"></div>
+                    <div class="h-32 bg-gray-200 rounded-xl"></div>
+                    <div class="h-32 bg-gray-200 rounded-xl"></div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer id="footer-container"></footer>
+    </div>
+
+    <!-- Toast Notifications Container -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-3 pointer-events-none"></div>
+
+    <!-- Scroll to Top Button -->
+    <button id="scroll-to-top" aria-label="Scroll to top">
+        <i class="fa-solid fa-arrow-up"></i>
+    </button>
+
+    <!-- Theme Toggle Button -->
+    <button id="theme-toggle" class="theme-toggle fixed bottom-[100px] right-[30px] z-[998]" aria-label="Toggle theme">
+        <i class="fa-solid fa-moon"></i>
+    </button>
+
+    <!-- JS CDNs -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/axios/1.6.2/axios.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+    <!-- App Entry Point -->
+    <script type="module" src="js/app.js"></script>
+</body>
+
+</html>
